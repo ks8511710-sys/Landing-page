@@ -1,66 +1,131 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Check Info</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial;
-      background: #0f172a;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
+<title>Check Info</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    .box {
-      background: #1e293b;
-      padding: 25px;
-      border-radius: 12px;
-      text-align: center;
-      width: 90%;
-      max-width: 360px;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
 
-    h2 { margin-bottom: 10px; }
+.box {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  width: 90%;
+  max-width: 360px;
+}
 
-    p {
-      margin: 6px 0;
-      font-size: 14px;
-    }
+.btn {
+  display: block;
+  margin-top: 20px;
+  background: #22c55e;
+  padding: 12px;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
 
-    .btn {
-      display: block;
-      margin-top: 20px;
-      padding: 16px;
-      background: #22c55e;
-      color: black;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-  </style>
+.counter {
+  color: #00ffcc;
+  margin-top: 10px;
+}
+
+.timer {
+  color: #ff4444;
+  margin-top: 10px;
+}
+
+.popup {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #22c55e;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  display: none;
+}
+</style>
+
 </head>
-
 <body>
 
 <div class="box">
-  <h2>Check Kaise Kaam Karta Hai 👇</h2>
 
-  <p>Log isko test kar rahe hain</p>
-  <p>Chhote se start karke samajh rahe hain</p>
+<h2>🔥 Today’s Live Earning Method</h2>
 
-  <p style="font-size:12px; color:#94a3b8;">
-    Info check karke decide karna 👍
-  </p>
+<p>Limited users hi use kar rahe hain 👇</p>
 
-  <a class="btn" href="https://tigerwin.live/#/register?invitationCode=469623109597">
-    Continue →
-  </a>
+<p class="counter">⚡ <span id="users">27</span> users online</p>
+
+<p>Simple process — 1 min me check karo</p>
+
+<ul style="text-align:left;">
+<li>✔️ Instant account setup</li>
+<li>✔️ New user bonus available</li>
+<li>✔️ Fast withdrawal system</li>
+</ul>
+
+<p class="timer">⏳ Redirect in <span id="time">5</span>s</p>
+
+<a class="btn" href="https://tigerwin.live/#/register?invitationCode=469623109597">
+Check Now →
+</a>
+
 </div>
+
+<div class="popup" id="popup">
+💰 Rahul withdrew ₹500
+</div>
+
+<script>
+// Fake users
+setInterval(()=>{
+  document.getElementById("users").innerText = Math.floor(Math.random()*20)+20;
+},2000);
+
+// Timer redirect
+let t = 5;
+let timer = document.getElementById("time");
+
+let interval = setInterval(()=>{
+  t--;
+  timer.innerText = t;
+  if(t<=0){
+    window.location.href = "https://tigerwin.live/#/register?invitationCode=469623109597";
+  }
+},1000);
+
+// Fake withdrawal popup
+let names = ["Rahul","Amit","Suresh","Vikas","Rohit"];
+let amounts = [200,500,1000,300,700];
+
+setInterval(()=>{
+  let popup = document.getElementById("popup");
+  let name = names[Math.floor(Math.random()*names.length)];
+  let amount = amounts[Math.floor(Math.random()*amounts.length)];
+
+  popup.innerText = `💰 ${name} withdrew ₹${amount}`;
+  popup.style.display = "block";
+
+  setTimeout(()=>{
+    popup.style.display = "none";
+  },2000);
+
+},4000);
+</script>
 
 </body>
 </html>
